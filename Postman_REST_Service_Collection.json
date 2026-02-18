@@ -1,0 +1,316 @@
+{
+	"info": {
+		"_postman_id": "rest-service-collection",
+		"name": "Java Examples - REST Service API",
+		"description": "Colección completa de endpoints para el servicio REST de gestión de personas\n\n🔗 **Base URL**: http://localhost:8081\n📚 **Swagger UI**: http://localhost:8081/swagger-ui/index.html\n🏥 **Health Check**: http://localhost:8081/actuator/health",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "👥 Gestión de Personas",
+			"item": [
+				{
+					"name": "📋 Obtener todas las personas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/personas?page=0&size=10&categoria=empleado",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"personas"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Número de página (base 0)"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Tamaño de página (1-100)"
+								},
+								{
+									"key": "categoria",
+									"value": "empleado",
+									"description": "Filtrar por categoría (opcional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Obtiene una lista paginada de todas las personas. Permite filtrar por categoría.\n\n**Parámetros:**\n- `page`: Número de página (base 0)\n- `size`: Elementos por página (1-100)\n- `categoria`: Filtro opcional (estudiante, empleado, jubilado, desempleado, autonomo)"
+					},
+					"response": []
+				},
+				{
+					"name": "👤 Obtener persona por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/personas/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"personas",
+								"1"
+							]
+						},
+						"description": "Obtiene una persona específica por su ID único.\n\n**Parámetros:**\n- `id`: ID de la persona (debe ser > 0)"
+					},
+					"response": []
+				},
+				{
+					"name": "➕ Crear nueva persona",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Laura\",\n  \"apellidos\": \"Jiménez Morales\",\n  \"edad\": 28,\n  \"email\": \"laura.jimenez@example.com\",\n  \"telefono\": \"+34 666 777 888\",\n  \"fechaNacimiento\": \"1996-04-12\",\n  \"categoria\": \"empleado\",\n  \"direccion\": {\n    \"calle\": \"Gran Vía\",\n    \"numero\": \"200\",\n    \"ciudad\": \"Madrid\",\n    \"codigoPostal\": \"28013\",\n    \"pais\": \"España\"\n  },\n  \"activo\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/personas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"personas"
+							]
+						},
+						"description": "Crea una nueva persona en el sistema.\n\n**Campos requeridos:**\n- nombre (2-50 caracteres)\n- apellidos (2-100 caracteres)\n- edad (0-120)\n- email (formato válido)\n- fechaNacimiento (fecha pasada)\n- categoria (estudiante, empleado, jubilado, desempleado, autonomo)\n\n**Campos opcionales:**\n- telefono\n- direccion\n- activo"
+					},
+					"response": []
+				},
+				{
+					"name": "✏️ Actualizar persona",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 1,\n  \"nombre\": \"Juan Carlos\",\n  \"apellidos\": \"García López\",\n  \"edad\": 31,\n  \"email\": \"juan.garcia@example.com\",\n  \"telefono\": \"+34 600 123 456\",\n  \"fechaNacimiento\": \"1993-03-15\",\n  \"categoria\": \"empleado\",\n  \"direccion\": {\n    \"calle\": \"Gran Vía\",\n    \"numero\": \"123\",\n    \"ciudad\": \"Madrid\",\n    \"codigoPostal\": \"28013\",\n    \"pais\": \"España\"\n  },\n  \"activo\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/personas/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"personas",
+								"1"
+							]
+						},
+						"description": "Actualiza los datos de una persona existente.\n\n**Nota importante:** El ID del path debe coincidir con el ID del body.\n\n**Mismas validaciones que crear persona**"
+					},
+					"response": []
+				},
+				{
+					"name": "🗑️ Eliminar persona",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/personas/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"personas",
+								"1"
+							]
+						},
+						"description": "Elimina una persona del sistema por su ID.\n\n**Parámetros:**\n- `id`: ID de la persona a eliminar (debe ser > 0)"
+					},
+					"response": []
+				},
+				{
+					"name": "📊 Obtener estadísticas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/personas/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"personas",
+								"stats"
+							]
+						},
+						"description": "Obtiene estadísticas generales sobre las personas almacenadas en el sistema."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints principales para la gestión CRUD de personas"
+		},
+		{
+			"name": "🔧 Health & Actuator",
+			"item": [
+				{
+					"name": "🏥 Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Verifica el estado de salud de la aplicación."
+					},
+					"response": []
+				},
+				{
+					"name": "ℹ️ Info de la aplicación",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/info",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"info"
+							]
+						},
+						"description": "Obtiene información sobre la aplicación."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de monitoreo y salud de Spring Boot Actuator"
+		},
+		{
+			"name": "📚 Documentación API",
+			"item": [
+				{
+					"name": "📋 OpenAPI Docs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v3/api-docs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v3",
+								"api-docs"
+							]
+						},
+						"description": "Documentación OpenAPI/Swagger en formato JSON."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de documentación de la API"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081",
+			"type": "string"
+		}
+	]
+}

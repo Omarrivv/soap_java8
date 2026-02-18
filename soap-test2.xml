@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Header/>
+  <soap:Body>
+    <GetPersona xmlns="http://www.example.com/persona/service">
+      <personaId>1</personaId>
+    </GetPersona>
+  </soap:Body>
+</soap:Envelope>

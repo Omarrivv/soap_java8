@@ -1,0 +1,285 @@
+{
+  "info": {
+    "_postman_id": "soap-service-collection",
+    "name": "Java Examples - SOAP Service API",
+    "description": "Colección completa de endpoints SOAP para el servicio de gestión de personas\n\n🔗 **SOAP URL**: http://localhost:8080/soap/PersonaService\n📄 **WSDL**: http://localhost:8080/soap/PersonaService?wsdl\n\n**Namespace**: http://www.example.com/persona/service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "👥 Gestión de Personas SOAP",
+      "item": [
+        {
+          "name": "👤 GetPersona - Obtener persona por ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"GetPersona\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:GetPersona>\n      <personaId>1</personaId>\n    </per:GetPersona>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Obtiene una persona específica por su ID.\n\n**Parámetros:**\n- `personaId`: ID de la persona (entero > 0)\n\n**Respuesta esperada:**\n- Objeto Persona completo\n- PersonaServiceException si no existe"
+          },
+          "response": []
+        },
+        {
+          "name": "➕ CreatePersona - Crear nueva persona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"CreatePersona\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:CreatePersona>\n      <persona xmlns=\"http://www.example.com/persona\">\n        <nombre>María</nombre>\n        <apellidos>González Pérez</apellidos>\n        <edad>35</edad>\n        <email>maria.gonzalez@example.com</email>\n        <telefono>+34 611 222 333</telefono>\n        <fechaNacimiento>1989-08-20</fechaNacimiento>\n        <categoria>empleado</categoria>\n        <direccion>\n          <calle>Calle Alcalá</calle>\n          <numero>50</numero>\n          <ciudad>Madrid</ciudad>\n          <codigoPostal>28014</codigoPostal>\n          <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n      </persona>\n    </per:CreatePersona>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Crea una nueva persona en el sistema.\n\n**Campos requeridos:**\n- nombre\n- apellidos \n- edad\n- email\n- fechaNacimiento\n- categoria (ESTUDIANTE, EMPLEADO, JUBILADO, DESEMPLEADO, AUTONOMO)\n\n**Respuesta:**\n- ID de la persona creada (entero)"
+          },
+          "response": []
+        },
+        {
+          "name": "✏️ UpdatePersona - Actualizar persona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"UpdatePersona\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:UpdatePersona>\n      <persona xmlns=\"http://www.example.com/persona\">\n        <id>1</id>\n        <nombre>Juan Carlos</nombre>\n        <apellidos>García López Actualizado</apellidos>\n        <edad>32</edad>\n        <email>juan.garcia.actualizado@example.com</email>\n        <telefono>+34 600 999 888</telefono>\n        <fechaNacimiento>1993-03-15</fechaNacimiento>\n        <categoria>empleado</categoria>\n        <direccion>\n          <calle>Gran Vía</calle>\n          <numero>999</numero>\n          <ciudad>Madrid</ciudad>\n          <codigoPostal>28013</codigoPostal>\n          <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n      </persona>\n    </per:UpdatePersona>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Actualiza los datos de una persona existente.\n\n**Nota importante:** Debe incluir el ID de la persona a actualizar.\n\n**Respuesta:**\n- true si se actualizó correctamente\n- false o PersonaServiceException si hay error"
+          },
+          "response": []
+        },
+        {
+          "name": "🗑️ DeletePersona - Eliminar persona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"DeletePersona\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:DeletePersona>\n      <personaId>2</personaId>\n    </per:DeletePersona>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Elimina una persona del sistema por su ID.\n\n**Parámetros:**\n- `personaId`: ID de la persona a eliminar\n\n**Respuesta:**\n- true si se eliminó correctamente\n- PersonaServiceException si no existe"
+          },
+          "response": []
+        },
+        {
+          "name": "📋 GetAllPersonas - Obtener todas las personas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"GetAllPersonas\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:GetAllPersonas>\n      <limite>10</limite>\n      <offset>0</offset>\n    </per:GetAllPersonas>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Obtiene todas las personas con paginación opcional.\n\n**Parámetros:**\n- `limite`: Número máximo de resultados (0 = sin límite)\n- `offset`: Número de registros a omitir\n\n**Respuesta:**\n- Lista de objetos Persona"
+          },
+          "response": []
+        },
+        {
+          "name": "🔢 GetTotalPersonas - Contar personas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"GetTotalPersonas\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:GetTotalPersonas/>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Obtiene el número total de personas en el sistema.\n\n**Respuesta:**\n- Número entero con el total de personas"
+          },
+          "response": []
+        },
+        {
+          "name": "🔍 GetPersonasByCategoria - Buscar por categoría",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"GetPersonasByCategoria\"",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" \n               xmlns:per=\"http://www.example.com/persona/service\">\n  <soap:Header/>\n  <soap:Body>\n    <per:GetPersonasByCategoria>\n      <categoria>empleado</categoria>\n    </per:GetPersonasByCategoria>\n  </soap:Body>\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{soapUrl}}",
+              "host": ["{{soapUrl}}"]
+            },
+            "description": "Busca personas por categoría específica.\n\n**Parámetros:**\n- `categoria`: Categoría a buscar (estudiante, empleado, jubilado, desempleado, autonomo)\n\n**Respuesta:**\n- Lista de personas de esa categoría"
+          },
+          "response": []
+        }
+      ],
+      "description": "Métodos SOAP para la gestión completa de personas"
+    },
+    {
+      "name": "🔧 SOAP Utilities",
+      "item": [
+        {
+          "name": "📄 Obtener WSDL",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/xml",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{soapUrl}}?wsdl",
+              "host": ["{{soapUrl}}"],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            },
+            "description": "Obtiene el WSDL (Web Service Description Language) del servicio SOAP.\n\nEste archivo describe la interfaz del servicio, métodos disponibles, tipos de datos y endpoints."
+          },
+          "response": []
+        }
+      ],
+      "description": "Herramientas y utilidades para trabajar con el servicio SOAP"
+    }
+  ],
+  "variable": [
+    {
+      "key": "soapUrl",
+      "value": "http://localhost:8080/soap/PersonaService",
+      "type": "string"
+    }
+  ]
+}

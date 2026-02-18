@@ -1,0 +1,11 @@
+com\example\soap\adapter\LocalDateAdapter.class
+com\example\soap\model\Persona.class
+com\example\soap\util\ValidationUtils.class
+com\example\soap\repository\PersonaRepository.class
+com\example\soap\service\PersonaService.class
+com\example\soap\service\PersonaServiceException.class
+com\example\soap\model\CategoriaType.class
+com\example\soap\model\Direccion.class
+com\example\soap\service\PersonaServiceException$Codigos.class
+com\example\soap\service\impl\PersonaServiceImpl.class
+com\example\soap\SoapApplication.class

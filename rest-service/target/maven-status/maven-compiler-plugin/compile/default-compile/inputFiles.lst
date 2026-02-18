@@ -1,0 +1,17 @@
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\RestApplication.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\model\Direccion.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\model\Persona.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\exception\DuplicateResourceException.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\repository\PersonaRepository.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\model\CategoriaType.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\service\impl\PersonaServiceImpl.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\dto\UpdatePersonaRequest.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\dto\PagedResponse.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\dto\ApiResponse.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\dto\CreatePersonaRequest.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\service\PersonaService.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\dto\PersonaResponse.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\controller\PersonaController.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\exception\GlobalExceptionHandler.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\exception\ResourceNotFoundException.java
+C:\Users\PC\OneDrive\Documentos\ZD]\java-examples\rest-service\src\main\java\com\example\rest\dto\DireccionDto.java

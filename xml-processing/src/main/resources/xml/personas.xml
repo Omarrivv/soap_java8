@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<personas xmlns="http://example.com/persona"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://example.com/persona persona.xsd"
+          total="5">
+    
+    <persona id="1">
+        <nombre>Juan</nombre>
+        <apellidos>García López</apellidos>
+        <edad>30</edad>
+        <email>juan.garcia@example.com</email>
+        <telefono>+34 600 123 456</telefono>
+        <fechaNacimiento>1993-05-15</fechaNacimiento>
+        <categoria>empleado</categoria>
+        <direccion>
+            <calle>Calle Mayor</calle>
+            <numero>123</numero>
+            <ciudad>Madrid</ciudad>
+            <codigoPostal>28013</codigoPostal>
+            <pais>España</pais>
+        </direccion>
+        <activo>true</activo>
+    </persona>
+    
+    <persona id="2">
+        <nombre>María</nombre>
+        <apellidos>Rodríguez Martín</apellidos>
+        <edad>25</edad>
+        <email>maria.rodriguez@example.com</email>
+        <telefono>+34 611 234 567</telefono>
+        <fechaNacimiento>1998-09-22</fechaNacimiento>
+        <categoria>estudiante</categoria>
+        <direccion>
+            <calle>Passeig de Gràcia</calle>
+            <numero>456</numero>
+            <ciudad>Barcelona</ciudad>
+            <codigoPostal>08008</codigoPostal>
+            <pais>España</pais>
+        </direccion>
+        <activo>true</activo>
+    </persona>
+    
+    <persona id="3">
+        <nombre>Carlos</nombre>
+        <apellidos>Sánchez Ruiz</apellidos>
+        <edad>45</edad>
+        <email>carlos.sanchez@example.com</email>
+        <telefono>+34 622 345 678</telefono>
+        <fechaNacimiento>1978-12-03</fechaNacimiento>
+        <categoria>autonomo</categoria>
+        <direccion>
+            <calle>Calle de la Paz</calle>
+            <numero>789</numero>
+            <ciudad>Valencia</ciudad>
+            <codigoPostal>46002</codigoPostal>
+            <pais>España</pais>
+        </direccion>
+        <activo>true</activo>
+    </persona>
+    
+    <persona id="4">
+        <nombre>Ana</nombre>
+        <apellidos>Morales Fernández</apellidos>
+        <edad>67</edad>
+        <email>ana.morales@example.com</email>
+        <fechaNacimiento>1956-07-18</fechaNacimiento>
+        <categoria>jubilado</categoria>
+        <direccion>
+            <calle>Avenida de la Constitución</calle>
+            <numero>100</numero>
+            <ciudad>Sevilla</ciudad>
+            <codigoPostal>41001</codigoPostal>
+            <pais>España</pais>
+        </direccion>
+        <activo>true</activo>
+    </persona>
+    
+    <persona id="5">
+        <nombre>Pedro</nombre>
+        <apellidos>López Castro</apellidos>
+        <edad>35</edad>
+        <email>pedro.lopez@example.com</email>
+        <telefono>+34 644 567 890</telefono>
+        <fechaNacimiento>1988-11-25</fechaNacimiento>
+        <categoria>desempleado</categoria>
+        <direccion>
+            <calle>Gran Vía</calle>
+            <numero>567</numero>
+            <ciudad>Bilbao</ciudad>
+            <codigoPostal>48001</codigoPostal>
+            <pais>España</pais>
+        </direccion>
+        <activo>false</activo>
+    </persona>
+    
+</personas>

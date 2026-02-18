@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "nombre": "Juan Carlos",
+  "apellidos": "García López",
+  "edad": 31,
+  "email": "juan.garcia@example.com",
+  "telefono": "+34 600 123 456",
+  "fechaNacimiento": "1993-03-15",
+  "categoria": "empleado",
+  "direccion": {
+    "calle": "Gran Vía",
+    "numero": "123",
+    "ciudad": "Madrid",
+    "codigoPostal": "28013",
+    "pais": "España"
+  },
+  "activo": true
+}

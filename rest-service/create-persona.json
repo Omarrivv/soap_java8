@@ -1,0 +1,17 @@
+{
+  "nombre": "Laura",
+  "apellidos": "Jiménez Morales",
+  "edad": 28,
+  "email": "laura.jimenez@example.com",
+  "telefono": "+34 666 777 888",
+  "fechaNacimiento": "1996-04-12",
+  "categoria": "empleado",
+  "direccion": {
+    "calle": "Gran Vía",
+    "numero": "200",
+    "ciudad": "Madrid",
+    "codigoPostal": "28013",
+    "pais": "España"
+  },
+  "activo": true
+}

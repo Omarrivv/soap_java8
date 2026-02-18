@@ -1,0 +1,17 @@
+com\example\rest\controller\PersonaController.class
+com\example\rest\service\PersonaService.class
+com\example\rest\dto\ApiResponse.class
+com\example\rest\model\Direccion.class
+com\example\rest\RestApplication.class
+com\example\rest\dto\PagedResponse.class
+com\example\rest\service\impl\PersonaServiceImpl.class
+com\example\rest\model\CategoriaType.class
+com\example\rest\repository\PersonaRepository.class
+com\example\rest\dto\PersonaResponse.class
+com\example\rest\model\Persona.class
+com\example\rest\dto\UpdatePersonaRequest.class
+com\example\rest\dto\CreatePersonaRequest.class
+com\example\rest\exception\GlobalExceptionHandler.class
+com\example\rest\exception\ResourceNotFoundException.class
+com\example\rest\exception\DuplicateResourceException.class
+com\example\rest\dto\DireccionDto.class

@@ -1,0 +1,24 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ser="http://www.example.com/persona/service">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ser:CreatePersona>
+         <persona>
+            <nombre>Maria</nombre>
+            <apellidos>Gonzalez Perez</apellidos>
+            <edad>35</edad>
+            <email>maria.gonzalez@example.com</email>
+            <telefono>+34 611 222 333</telefono>
+            <fechaNacimiento>1989-08-20</fechaNacimiento>
+            <categoria>EMPLEADO</categoria>
+            <direccion>
+               <calle>Calle Alcala</calle>
+               <numero>50</numero>
+               <ciudad>Madrid</ciudad>
+               <codigoPostal>28014</codigoPostal>
+               <pais>España</pais>
+            </direccion>
+            <activo>true</activo>
+         </persona>
+      </ser:CreatePersona>
+   </soapenv:Body>
+</soapenv:Envelope>

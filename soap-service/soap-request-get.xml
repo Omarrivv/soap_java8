@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" 
+               xmlns:per="http://www.example.com/persona/service">
+  <soap:Header/>
+  <soap:Body>
+    <per:GetPersona>
+      <personaId>1</personaId>
+    </per:GetPersona>
+  </soap:Body>
+</soap:Envelope>

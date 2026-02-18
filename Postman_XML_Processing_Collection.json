@@ -1,0 +1,500 @@
+{
+	"info": {
+		"_postman_id": "xml-processing-collection",
+		"name": "Java Examples - XML Processing Demo",
+		"description": "Colección demostrativa de técnicas de procesamiento XML en Java\n\n🔧 **Nota**: Este proyecto es una aplicación de consola, no un servicio web.\n📚 **Técnicas demostradas**: DOM, SAX, StAX, JAXB, Jackson, XSD, XSLT\n\n**Namespace**: http://example.com/persona\n\nLas peticiones de esta colección simulan cómo sería interactuar con estos procesadores si fueran servicios web.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "📄 XML Data Samples",
+			"item": [
+				{
+					"name": "📋 Persona XML - Ejemplo completo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<personas xmlns=\"http://example.com/persona\"\n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n          xsi:schemaLocation=\"http://example.com/persona persona.xsd\"\n          total=\"2\">\n    \n    <persona id=\"1\">\n        <nombre>Juan</nombre>\n        <apellidos>García López</apellidos>\n        <edad>30</edad>\n        <email>juan.garcia@example.com</email>\n        <telefono>+34 600 123 456</telefono>\n        <fechaNacimiento>1993-05-15</fechaNacimiento>\n        <categoria>empleado</categoria>\n        <direccion>\n            <calle>Calle Mayor</calle>\n            <numero>123</numero>\n            <ciudad>Madrid</ciudad>\n            <codigoPostal>28013</codigoPostal>\n            <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n    </persona>\n    \n    <persona id=\"2\">\n        <nombre>María</nombre>\n        <apellidos>Rodríguez Martín</apellidos>\n        <edad>25</edad>\n        <email>maria.rodriguez@example.com</email>\n        <telefono>+34 611 234 567</telefono>\n        <fechaNacimiento>1998-09-22</fechaNacimiento>\n        <categoria>estudiante</categoria>\n        <direccion>\n            <calle>Passeig de Gràcia</calle>\n            <numero>456</numero>\n            <ciudad>Barcelona</ciudad>\n            <codigoPostal>08008</codigoPostal>\n            <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n    </persona>\n    \n</personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/dom",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"dom"
+							]
+						},
+						"description": "Ejemplo de XML completo que sería procesado por DOMProcessor.\n\n**Características:**\n- Estructura completa de personas\n- Namespace definido\n- Validación XSD\n- Elementos complejos y simples"
+					},
+					"response": []
+				},
+				{
+					"name": "👤 Persona Individual - SAX Processing",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<persona xmlns=\"http://example.com/persona\" id=\"1\">\n    <nombre>Carlos</nombre>\n    <apellidos>Sánchez Ruiz</apellidos>\n    <edad>45</edad>\n    <email>carlos.sanchez@example.com</email>\n    <telefono>+34 622 345 678</telefono>\n    <fechaNacimiento>1978-12-03</fechaNacimiento>\n    <categoria>autonomo</categoria>\n    <direccion>\n        <calle>Avenida Libertad</calle>\n        <numero>789</numero>\n        <ciudad>Valencia</ciudad>\n        <codigoPostal>46001</codigoPostal>\n        <pais>España</pais>\n    </direccion>\n    <activo>true</activo>\n</persona>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/sax",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"sax"
+							]
+						},
+						"description": "Ejemplo de persona individual para procesamiento SAX.\n\n**SAX (Simple API for XML):**\n- Procesamiento secuencial\n- Eficiente en memoria\n- Ideal para documentos grandes\n- Event-driven parsing"
+					},
+					"response": []
+				},
+				{
+					"name": "📊 Stream Processing - StAX",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "X-Processing-Type",
+								"value": "streaming",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<stream:personas xmlns:stream=\"http://example.com/persona\">\n    <stream:metadata>\n        <stream:timestamp>2024-02-10T14:30:00Z</stream:timestamp>\n        <stream:version>1.0</stream:version>\n    </stream:metadata>\n    \n    <stream:persona id=\"100\">\n        <nombre>Ana</nombre>\n        <apellidos>López Torres</apellidos>\n        <edad>28</edad>\n        <email>ana.lopez@example.com</email>\n        <categoria>empleado</categoria>\n    </stream:persona>\n    \n    <stream:persona id=\"101\">\n        <nombre>Pedro</nombre>\n        <apellidos>Martín Gil</apellidos>\n        <edad>35</edad>\n        <email>pedro.martin@example.com</email>\n        <categoria>autonomo</categoria>\n    </stream:persona>\n    \n</stream:personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/stax",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"stax"
+							]
+						},
+						"description": "Ejemplo de procesamiento streaming con StAX.\n\n**StAX (Streaming API for XML):**\n- Control de flujo por el programador\n- Puede leer y escribir\n- Cursor API o Iterator API\n- Pull parsing model"
+					},
+					"response": []
+				}
+			],
+			"description": "Ejemplos de diferentes tipos de XML que pueden ser procesados"
+		},
+		{
+			"name": "🔗 JAXB Binding Examples",
+			"item": [
+				{
+					"name": "🔄 JAXB Marshal/Unmarshal",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-Processing-Mode",
+								"value": "jaxb-unmarshal",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<personas xmlns=\"http://example.com/persona\">\n    <persona id=\"1\">\n        <nombre>Lucia</nombre>\n        <apellidos>Fernández Vega</apellidos>\n        <edad>33</edad>\n        <email>lucia.fernandez@example.com</email>\n        <telefono>+34 633 444 555</telefono>\n        <fechaNacimiento>1990-11-25</fechaNacimiento>\n        <categoria>empleado</categoria>\n        <direccion>\n            <calle>Plaza España</calle>\n            <numero>15</numero>\n            <ciudad>Sevilla</ciudad>\n            <codigoPostal>41001</codigoPostal>\n            <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n    </persona>\n</personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/jaxb/unmarshal",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"jaxb",
+								"unmarshal"
+							]
+						},
+						"description": "Conversión de XML a objeto Java usando JAXB.\n\n**JAXB (Java Architecture for XML Binding):**\n- Binding automático XML ←→ Java Objects\n- Anotaciones en POJOs\n- Marshall/Unmarshall\n- Generación de esquemas"
+					},
+					"response": []
+				},
+				{
+					"name": "📤 JAXB Marshal to XML",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "X-Processing-Mode",
+								"value": "jaxb-marshal",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 1,\n  \"nombre\": \"Roberto\",\n  \"apellidos\": \"Díaz Herrera\",\n  \"edad\": 29,\n  \"email\": \"roberto.diaz@example.com\",\n  \"telefono\": \"+34 644 555 666\",\n  \"fechaNacimiento\": \"1994-07-10\",\n  \"categoria\": \"estudiante\",\n  \"direccion\": {\n    \"calle\": \"Rambla Catalunya\",\n    \"numero\": \"88\",\n    \"ciudad\": \"Barcelona\",\n    \"codigoPostal\": \"08008\",\n    \"pais\": \"España\"\n  },\n  \"activo\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/jaxb/marshal",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"jaxb",
+								"marshal"
+							]
+						},
+						"description": "Conversión de objeto Java/JSON a XML usando JAXB.\n\n**Operación:**\n- Recibe JSON\n- Convierte a objeto Java\n- Marshall a XML usando JAXB"
+					},
+					"response": []
+				}
+			],
+			"description": "Ejemplos de binding bidireccional entre XML y objetos Java"
+		},
+		{
+			"name": "🎯 Jackson XML Processing",
+			"item": [
+				{
+					"name": "⚡ Jackson XML Parser",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-Jackson-Features",
+								"value": "INDENT_OUTPUT,FAIL_ON_EMPTY_BEANS",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<persona>\n    <id>500</id>\n    <nombre>Elena</nombre>\n    <apellidos>Morales Castro</apellidos>\n    <edad>26</edad>\n    <email>elena.morales@example.com</email>\n    <telefono>+34 655 777 888</telefono>\n    <fechaNacimiento>1997-03-18</fechaNacimiento>\n    <categoria>empleado</categoria>\n    <direccion>\n        <calle>Gran Vía</calle>\n        <numero>999</numero>\n        <ciudad>Bilbao</ciudad>\n        <codigoPostal>48001</codigoPostal>\n        <pais>España</pais>\n    </direccion>\n    <activo>true</activo>\n    <metadatos>\n        <fechaRegistro>2024-02-10T15:30:00Z</fechaRegistro>\n        <version>2.0</version>\n    </metadatos>\n</persona>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/jackson",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"jackson"
+							]
+						},
+						"description": "Procesamiento XML usando Jackson XML.\n\n**Jackson XML:**\n- Basado en Jackson JSON\n- Mismo API que Jackson\n- Anotaciones familiares\n- Alta performance\n- Configuración flexible"
+					},
+					"response": []
+				}
+			],
+			"description": "Procesamiento XML usando la librería Jackson"
+		},
+		{
+			"name": "✅ Validación y Transformación",
+			"item": [
+				{
+					"name": "🔍 Validar XML contra XSD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-XSD-Schema",
+								"value": "persona.xsd",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<personas xmlns=\"http://example.com/persona\"\n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n          xsi:schemaLocation=\"http://example.com/persona persona.xsd\"\n          total=\"1\">\n    \n    <persona id=\"1\">\n        <nombre>TestUser</nombre>\n        <apellidos>ValidateUser Test</apellidos>\n        <edad>25</edad>\n        <email>test.user@example.com</email>\n        <fechaNacimiento>1999-01-01</fechaNacimiento>\n        <categoria>estudiante</categoria>\n        <direccion>\n            <calle>Test Street</calle>\n            <numero>123</numero>\n            <ciudad>TestCity</ciudad>\n            <codigoPostal>12345</codigoPostal>\n            <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n    </persona>\n    \n</personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/validate/xsd",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"validate",
+								"xsd"
+							]
+						},
+						"description": "Validación de XML contra esquema XSD.\n\n**Validaciones incluidas:**\n- Estructura de elementos\n- Tipos de datos\n- Restricciones (min/max length, patterns)\n- Elementos requeridos/opcionales\n- Namespace correctos"
+					},
+					"response": []
+				},
+				{
+					"name": "🔄 Transformación XSLT",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "text/html",
+								"type": "text"
+							},
+							{
+								"key": "X-XSLT-Template",
+								"value": "persona-to-html.xsl",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<personas xmlns=\"http://example.com/persona\">\n    <persona id=\"1\">\n        <nombre>Alberto</nombre>\n        <apellidos>Ruiz Gómez</apellidos>\n        <edad>38</edad>\n        <email>alberto.ruiz@example.com</email>\n        <telefono>+34 666 888 999</telefono>\n        <fechaNacimiento>1985-06-12</fechaNacimiento>\n        <categoria>autonomo</categoria>\n        <direccion>\n            <calle>Calle Serrano</calle>\n            <numero>200</numero>\n            <ciudad>Madrid</ciudad>\n            <codigoPostal>28006</codigoPostal>\n            <pais>España</pais>\n        </direccion>\n        <activo>true</activo>\n    </persona>\n</personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/transform/xslt",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"transform",
+								"xslt"
+							]
+						},
+						"description": "Transformación XML usando XSLT.\n\n**XSLT (Extensible Stylesheet Language Transformations):**\n- XML → HTML\n- XML → XML (diferentes estructuras)\n- XML → Texto\n- XML → JSON\n- Templates y patrones\n- Funciones XPath"
+					},
+					"response": []
+				},
+				{
+					"name": "📑 XML Schema (XSD) Info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/xml",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{xmlApiUrl}}/schema/persona.xsd",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"schema",
+								"persona.xsd"
+							]
+						},
+						"description": "Obtiene el esquema XSD utilizado para validación.\n\n**Elementos definidos:**\n- PersonasType (elemento raíz)\n- PersonaType (persona individual)\n- DireccionType (dirección)\n- Tipos simples con restricciones\n- Validaciones de formato"
+					},
+					"response": []
+				}
+			],
+			"description": "Herramientas de validación y transformación XML"
+		},
+		{
+			"name": "🎭 Casos de Prueba",
+			"item": [
+				{
+					"name": "❌ XML Inválido - Error de Validación",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<personas xmlns=\"http://example.com/persona\">\n    <persona id=\"1\">\n        <nombre></nombre>  <!-- ERROR: nombre vacío -->\n        <apellidos>Test</apellidos>\n        <edad>-5</edad>  <!-- ERROR: edad negativa -->\n        <email>email-invalid</email>  <!-- ERROR: formato de email -->\n        <fechaNacimiento>2099-01-01</fechaNacimiento>  <!-- ERROR: fecha futura -->\n        <categoria>categoria_invalida</categoria>  <!-- ERROR: categoría no permitida -->\n        <!-- ERROR: falta direccion obligatoria -->\n    </persona>\n</personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/validate/xsd",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"validate",
+								"xsd"
+							]
+						},
+						"description": "Ejemplo de XML con errores para probar validación.\n\n**Errores incluidos:**\n- Campo requerido vacío\n- Restricciones numéricas\n- Formato de email\n- Fecha futura (debe ser pasada)\n- Categoría no válida\n- Elementos obligatorios faltantes"
+					},
+					"response": []
+				},
+				{
+					"name": "📊 Performance Test - XML Grande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/xml",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "X-Processing-Mode",
+								"value": "performance-test",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<personas xmlns=\"http://example.com/persona\" total=\"1000\">\n  <!-- Este sería un XML con 1000 personas para test de rendimiento -->\n  <persona id=\"1\">\n    <nombre>Persona1</nombre>\n    <apellidos>Test Performance</apellidos>\n    <edad>25</edad>\n    <email>persona1@performance.test</email>\n    <fechaNacimiento>1999-01-01</fechaNacimiento>\n    <categoria>empleado</categoria>\n    <direccion>\n      <calle>Performance Street</calle>\n      <numero>1</numero>\n      <ciudad>TestCity</ciudad>\n      <codigoPostal>12345</codigoPostal>\n      <pais>España</pais>\n    </direccion>\n    <activo>true</activo>\n  </persona>\n  <!-- ... 999 personas más para test de rendimiento ... -->\n  <persona id=\"1000\">\n    <nombre>Persona1000</nombre>\n    <apellidos>Test Performance</apellidos>\n    <edad>25</edad>\n    <email>persona1000@performance.test</email>\n    <fechaNacimiento>1999-01-01</fechaNacimiento>\n    <categoria>empleado</categoria>\n    <direccion>\n      <calle>Performance Street</calle>\n      <numero>1000</numero>\n      <ciudad>TestCity</ciudad>\n      <codigoPostal>12345</codigoPostal>\n      <pais>España</pais>\n    </direccion>\n    <activo>true</activo>\n  </persona>\n</personas>",
+							"options": {
+								"raw": {
+									"language": "xml"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{xmlApiUrl}}/process/performance",
+							"host": [
+								"{{xmlApiUrl}}"
+							],
+							"path": [
+								"process",
+								"performance"
+							]
+						},
+						"description": "Test de performance con XML grande.\n\n**Compara rendimiento entre:**\n- DOM (carga completa en memoria)\n- SAX (streaming, event-driven)\n- StAX (streaming, pull-based)\n- Jackson (high-performance)\n\n**Métricas:**\n- Tiempo de procesamiento\n- Uso de memoria\n- CPU utilizada"
+					},
+					"response": []
+				}
+			],
+			"description": "Casos de prueba especiales y tests de rendimiento"
+		}
+	],
+	"variable": [
+		{
+			"key": "xmlApiUrl",
+			"value": "http://localhost:8082",
+			"type": "string",
+			"description": "URL base hipotética para el servicio XML (la aplicación real es de consola)"
+		}
+	]
+}
